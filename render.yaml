@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: uzbek-letter-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m bot.main
+    healthCheckPath: /healthcheck
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        value: "2108795978"
+      - key: ACTIVE_DAYS
+        value: "30"
+      - key: MAX_FILE_MB
+        value: "20"
+      - key: CONVERT_JSON_KEYS
+        value: "false"
+      - key: CONVERT_HTML_CODE_BLOCKS
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
