@@ -8,6 +8,8 @@ services:
     startCommand: python -m bot.main
     healthCheckPath: /healthcheck
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
       - key: BOT_TOKEN
         sync: false
       - key: ADMIN_IDS
